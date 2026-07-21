@@ -1,0 +1,278 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Weather Forecast</title>
+
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: Arial, sans-serif;
+        }
+
+        body {
+            background: #87CEEB;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            min-height: 100vh;
+            padding: 20px;
+        }
+
+        .container {
+            width: 100%;
+            max-width: 900px;
+        }
+
+        .weather-card {
+            background: white;
+            border-radius: 15px;
+            padding: 30px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, .2);
+        }
+
+        .info {
+            flex: 1;
+        }
+
+        .info h1 {
+            color: #333;
+            margin-bottom: 10px;
+        }
+
+        .city {
+            font-size: 28px;
+            font-weight: bold;
+            color: #444;
+        }
+
+        .temp {
+            font-size: 60px;
+            color: #0077cc;
+            margin: 15px 0;
+        }
+
+        .condition {
+            font-size: 22px;
+            color: #666;
+        }
+
+        .icon {
+            width: 120px;
+            height: 120px;
+            position: relative;
+        }
+
+        .sun {
+            width: 70px;
+            height: 70px;
+            background: gold;
+            border-radius: 50%;
+            position: absolute;
+            top: 15px;
+            left: 25px;
+        }
+
+        .cloud {
+            width: 70px;
+            height: 30px;
+            background: white;
+            border-radius: 30px;
+            position: absolute;
+            bottom: 15px;
+            left: 25px;
+            box-shadow: 0 0 5px gray;
+        }
+
+        .cloud:before {
+            content: "";
+            width: 30px;
+            height: 30px;
+            background: white;
+            border-radius: 50%;
+            position: absolute;
+            left: 8px;
+            top: -15px;
+        }
+
+        .cloud:after {
+            content: "";
+            width: 40px;
+            height: 40px;
+            background: white;
+            border-radius: 50%;
+            position: absolute;
+            right: 8px;
+            top: -20px;
+        }
+
+        .details {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 15px;
+            margin-top: 20px;
+        }
+
+        .box {
+            background: #f4f4f4;
+            padding: 12px;
+            border-radius: 10px;
+            text-align: center;
+        }
+
+        .forecast {
+            margin-top: 25px;
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(120px, 1fr));
+            gap: 15px;
+        }
+
+        .day {
+            background: white;
+            padding: 20px;
+            border-radius: 12px;
+            text-align: center;
+            box-shadow: 0 5px 10px rgba(0, 0, 0, .15);
+        }
+
+        .small-sun {
+            width: 35px;
+            height: 35px;
+            background: gold;
+            border-radius: 50%;
+            margin: 10px auto;
+        }
+
+        footer {
+            margin-top: 20px;
+            text-align: center;
+            color: white;
+        }
+
+        @media(max-width:700px) {
+
+            .weather-card {
+                flex-direction: column;
+                text-align: center;
+            }
+
+            .details {
+                grid-template-columns: 1fr;
+            }
+
+            .temp {
+                font-size: 50px;
+            }
+
+        }
+    </style>
+
+</head>
+
+<body>
+
+    <div class="container">
+
+        <div class="weather-card">
+
+            <div class="info">
+
+                <h1>Weather Forecast</h1>
+
+                <p class="city">Aurora City</p>
+
+                <p>21 July 2026</p>
+
+                <div class="temp">27°C</div>
+
+                <p class="condition">☀️ Sunny</p>
+
+                <div class="details">
+
+                    <div class="box">
+                        <h3>32°C / 21°C</h3>
+                        <p>High / Low</p>
+                    </div>
+
+                    <div class="box">
+                        <h3>68%</h3>
+                        <p>Humidity</p>
+                    </div>
+
+                    <div class="box">
+                        <h3>14 km/h</h3>
+                        <p>Wind</p>
+                    </div>
+
+                    <div class="box">
+                        <h3>Good</h3>
+                        <p>Air Quality</p>
+                    </div>
+
+                </div>
+
+            </div>
+
+            <div class="icon">
+                <div class="sun"></div>
+                <div class="cloud"></div>
+            </div>
+
+        </div>
+
+        <div class="forecast">
+
+            <div class="day">
+                <h3>Mon</h3>
+                <div class="small-sun"></div>
+                <p>27°C</p>
+                <p>Sunny</p>
+            </div>
+
+            <div class="day">
+                <h3>Tue</h3>
+                <div class="small-sun"></div>
+                <p>25°C</p>
+                <p>Cloudy</p>
+            </div>
+
+            <div class="day">
+                <h3>Wed</h3>
+                <div class="small-sun"></div>
+                <p>23°C</p>
+                <p>Rainy</p>
+            </div>
+
+            <div class="day">
+                <h3>Thu</h3>
+                <div class="small-sun"></div>
+                <p>29°C</p>
+                <p>Sunny</p>
+            </div>
+
+            <div class="day">
+                <h3>Fri</h3>
+                <div class="small-sun"></div>
+                <p>26°C</p>
+                <p>Partly Cloudy</p>
+            </div>
+
+        </div>
+
+        <footer>
+            <p>&copy; 2026 Weather Forecast | HTML & CSS</p>
+        </footer>
+
+    </div>
+
+</body>
+
+</html>
